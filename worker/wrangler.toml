@@ -1,0 +1,15 @@
+name       = "nomtan"
+main       = "index.js"
+compatibility_date = "2024-05-01"
+
+# Static assets — frontend/public/ -аас авна
+[site]
+bucket = "../frontend/public"
+
+# Environment variables
+# BACKEND_URL — Node.js серверийн хаяг (Railway / Render / VPS)
+[vars]
+BACKEND_URL = "https://your-node-backend.railway.app"
+
+# Production secrets — `wrangler secret put BACKEND_URL` командаар тавина
+# wrangler secret put BACKEND_URL

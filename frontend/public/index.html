@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="mn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="НомТан — Монголын шилдэг PDF номын дэлгүүр. Бизнес, санхүү, хөгжлийн номнуудыг шууд татах боломжтой." />
+  <title>НомТан — PDF Номын Дэлгүүр</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== SKIP LINK (Accessibility) ===================== -->
+  <a class="skip-link" href="#main-content">Үндсэн агуулга руу шилжих</a>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="site-header" role="banner">
+    <nav class="nav container" aria-label="Үндсэн навигаци">
+      <a class="nav__logo" href="#" aria-label="НомТан нүүр хуудас руу">
+        НомТан
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a class="nav__link" href="#hero" data-section="home">Нүүр</a></li>
+        <li><a class="nav__link" href="#catalog" data-section="catalog">Номнууд</a></li>
+        <li><a class="nav__link" href="#about" data-section="about">Бидний тухай</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button
+          class="btn btn--ghost btn--icon"
+          id="theme-toggle"
+          aria-label="Гэрэл/харанхуй горим"
+          title="Гэрэл/харанхуй горим">
+          <span class="theme-icon" aria-hidden="true">☀</span>
+        </button>
+
+        <button
+          class="btn btn--primary cart-trigger"
+          id="cart-btn"
+          aria-label="Сагс нээх — 0 ном"
+          aria-expanded="false"
+          aria-controls="cart-drawer">
+          <span aria-hidden="true">🛒</span>
+          Сагс
+          <span class="cart-badge" id="cart-badge" aria-live="polite">0</span>
+        </button>
+
+        <button
+          class="nav__hamburger"
+          id="hamburger"
+          aria-label="Цэс нээх/хаах"
+          aria-expanded="false"
+          aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile nav -->
+    <div class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Мобайл навигаци" hidden>
+      <ul role="list">
+        <li><a href="#hero"    data-section="home"    class="mobile-nav__link">Нүүр</a></li>
+        <li><a href="#catalog" data-section="catalog" class="mobile-nav__link">Номнууд</a></li>
+        <li><a href="#about"   data-section="about"   class="mobile-nav__link">Бидний тухай</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__orb hero__orb--1"></div>
+        <div class="hero__orb hero__orb--2"></div>
+      </div>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <span class="hero__badge">PDF · Шууд татах</span>
+          <h1 class="hero__heading" id="hero-heading">
+            Мэдлэгийн<br /><em>эрдэнэс</em>
+          </h1>
+          <p class="hero__sub">
+            Бизнес, санхүү, сэтгэл зүй — шилдэг номнуудыг нэг дороос хямд үнээр.
+          </p>
+          <div class="hero__cta-group">
+            <a class="btn btn--primary btn--lg" href="#catalog">Номнуудыг үзэх</a>
+            <a class="btn btn--outline btn--lg" href="#about">Бидний тухай</a>
+          </div>
+        </div>
+        <div class="hero__stats" aria-label="Дэлгүүрийн статистик">
+          <div class="stat-item">
+            <span class="stat-item__num" id="stat-books">13</span>
+            <span class="stat-item__label">Ном</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__num">5</span>
+            <span class="stat-item__label">Ангилал</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__num">PDF</span>
+            <span class="stat-item__label">Формат</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section class="catalog section" id="catalog" aria-labelledby="catalog-heading">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="catalog-heading">Бүх <em>номнууд</em></h2>
+          <p class="section__sub">Ангиллаар шүүж, хайж олоорой</p>
+        </header>
+
+        <!-- Toolbar: search + filter + sort -->
+        <div class="catalog__toolbar" role="search">
+          <div class="search-field">
+            <label class="sr-only" for="book-search">Ном хайх</label>
+            <span class="search-field__icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              class="search-field__input"
+              id="book-search"
+              placeholder="Ном, зохиолч хайх..."
+              autocomplete="off"
+              aria-label="Ном хайх" />
+            <button class="search-field__clear" id="search-clear" aria-label="Хайлт цэвэрлэх" hidden>✕</button>
+          </div>
+
+          <div class="filter-tabs" role="group" aria-label="Ангиллаар шүүх" id="genre-tabs">
+            <!-- JS-ээс render болно -->
+          </div>
+
+          <div class="sort-wrap">
+            <label class="sr-only" for="sort-select">Эрэмбэлэх</label>
+            <select class="sort-select" id="sort-select" aria-label="Номнуудыг эрэмбэлэх">
+              <option value="default">Эрэмбэ</option>
+              <option value="price-asc">Үнэ ↑</option>
+              <option value="price-desc">Үнэ ↓</option>
+              <option value="rating">Үнэлгээ</option>
+              <option value="title">Нэр А–Я</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Results count -->
+        <p class="catalog__count" id="result-count" aria-live="polite" aria-atomic="true"></p>
+
+        <!-- Book grid -->
+        <div
+          class="book-grid"
+          id="book-grid"
+          role="list"
+          aria-label="Номнуудын жагсаалт">
+        </div>
+
+        <!-- Empty state -->
+        <div class="empty-state" id="empty-state" hidden role="status">
+          <span class="empty-state__icon" aria-hidden="true">📭</span>
+          <p class="empty-state__msg">Ном олдсонгүй.</p>
+          <button class="btn btn--outline" id="reset-filters">Шүүлтүүр цэвэрлэх</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="about-heading">Бидний <em>тухай</em></h2>
+        </header>
+        <div class="about__grid">
+          <article class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">🎯</span>
+            <h3 class="feature-card__title">Зорилго</h3>
+            <p class="feature-card__text">Мэдлэгийг хүн бүрт хүртээмжтэй болгох — хаана ч, хэзээ ч.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">⚡</span>
+            <h3 class="feature-card__title">Шуурхай</h3>
+            <p class="feature-card__text">Худалдан авмагц шууд PDF татах холбоос и-мэйл рүү хүргэнэ.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">🔒</span>
+            <h3 class="feature-card__title">Найдвартай</h3>
+            <p class="feature-card__text">Аюулгүй төлбөрийн систем, шифрлэгдсэн өгөгдөл дамжуулалт.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">💎</span>
+            <h3 class="feature-card__title">Чанар</h3>
+            <p class="feature-card__text">Редакторуудаар шалгасан, баталгаат агуулгатай номнууд.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container site-footer__inner">
+      <span class="site-footer__logo">НомТан</span>
+      <nav class="site-footer__nav" aria-label="Footer навигаци">
+        <a href="#">Нөхцөл</a>
+        <a href="#">Нууцлал</a>
+        <a href="tel:+97699909999">📞 99909999</a>
+        <a href="mailto:info@nomtan.mn">✉️ nomtan@.mn</a>
+      </nav>
+      <p class="site-footer__copy">© 2025 НомТан. Бүх эрх хамгаалагдсан.</p>
+    </div>
+  </footer>
+
+  <!-- ===================== MODALS ===================== -->
+
+  <!-- Book detail modal -->
+  <div
+    class="modal-overlay"
+    id="book-modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bm-title"
+    hidden>
+    <div class="modal" id="book-modal">
+      <button class="modal__close" data-close="book-modal-overlay" aria-label="Хаах">✕</button>
+      <div class="modal__book">
+        <div class="modal__cover" id="bm-cover" aria-hidden="true"></div>
+        <div class="modal__info">
+          <span class="modal__genre" id="bm-genre"></span>
+          <h2 class="modal__title" id="bm-title"></h2>
+          <p  class="modal__author" id="bm-author"></p>
+          <p  class="modal__desc"   id="bm-desc"></p>
+          <div class="modal__rating" id="bm-rating" aria-label="Үнэлгээ"></div>
+          <strong class="modal__price" id="bm-price"></strong>
+          <div class="modal__actions">
+            <button class="btn btn--primary btn--lg" id="bm-add-btn">🛒 Сагсанд нэмэх</button>
+            <button class="btn btn--ghost"           data-close="book-modal-overlay">Буцах</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
+  <div
+    class="modal-overlay"
+    id="cart-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-title"
+    hidden>
+    <div class="drawer" id="cart-drawer">
+      <div class="drawer__head">
+        <h2 class="drawer__title" id="cart-title">🛒 Миний сагс</h2>
+        <button class="modal__close" data-close="cart-overlay" aria-label="Сагс хаах">✕</button>
+      </div>
+      <div class="drawer__body" id="cart-body">
+        <!-- JS render -->
+      </div>
+      <div class="drawer__foot" id="cart-foot" hidden>
+        <div class="cart-total">
+          <span>Нийт дүн:</span>
+          <strong id="cart-total-amt"></strong>
+        </div>
+        <button class="btn btn--primary btn--lg btn--full" id="checkout-btn">💳 Захиалга өгөх</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div
+    class="modal-overlay"
+    id="checkout-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkout-title"
+    hidden>
+    <div class="modal modal--form">
+      <button class="modal__close" data-close="checkout-overlay" aria-label="Хаах">✕</button>
+      <h2 class="modal__title" id="checkout-title">💳 Захиалга</h2>
+
+      <form class="checkout-form" id="checkout-form" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-field__label" for="f-name">Нэр <abbr title="Шаардлагатай">*</abbr></label>
+            <input class="form-field__input" type="text" id="f-name" name="name"
+              placeholder="Баяр" autocomplete="given-name" required minlength="2" />
+            <span class="form-field__error" id="err-name" role="alert"></span>
+          </div>
+          <div class="form-field">
+            <label class="form-field__label" for="f-surname">Овог</label>
+            <input class="form-field__input" type="text" id="f-surname" name="surname"
+              placeholder="Дорж" autocomplete="family-name" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-field__label" for="f-email">И-мэйл <abbr title="Шаардлагатай">*</abbr></label>
+          <input class="form-field__input" type="email" id="f-email" name="email"
+            placeholder="bayar@mail.com" autocomplete="email" required />
+          <span class="form-field__error" id="err-email" role="alert"></span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-field__label" for="f-phone">Утас</label>
+          <input class="form-field__input" type="tel" id="f-phone" name="phone"
+            placeholder="9999 9999" autocomplete="tel" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-field__label" for="f-payment">Төлбөрийн арга</label>
+          <select class="form-field__input" id="f-payment" name="payment">
+            <option>QPay</option>
+            <option>SocialPay</option>
+            <option>Visa / MasterCard</option>
+            <option>Хаан Банк</option>
+            <option>Голомт Банк</option>
+          </select>
+        </div>
+
+        <!-- Order summary -->
+        <div class="order-summary" id="order-summary" aria-label="Захиалгын дүн">
+          <!-- JS render -->
+        </div>
+
+        <p class="form-notice">📦 Захиалга баталгаажсаны дараа и-мэйл рүү PDF холбоос илгээгдэнэ.</p>
+
+        <button class="btn btn--primary btn--lg btn--full" type="submit">✅ Төлбөр төлөх</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success modal -->
+  <div
+    class="modal-overlay"
+    id="success-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="success-title"
+    hidden>
+    <div class="modal modal--center">
+      <div class="success-state">
+        <span class="success-state__icon" aria-hidden="true">🎉</span>
+        <h2 class="success-state__title" id="success-title">Баярлалаа!</h2>
+        <p  class="success-state__msg">Захиалга баталгаажлаа. PDF холбоос <strong>и-мэйл</strong> рүү хүргэгдэнэ.</p>
+        <button class="btn btn--primary btn--lg" id="success-close">Нүүр рүү буцах</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast-container" aria-live="polite" aria-atomic="true" id="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
